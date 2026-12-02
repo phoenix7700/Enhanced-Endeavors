@@ -485,8 +485,10 @@ function ehed:RequestNeighborhoodInitiativeInfo(neighborhoodGUID)
         ehed.lastGoodView = neighborhoodGUID
         ehed.hasLastGoodView = true
     end
-    C_NeighborhoodInitiative.SetViewingNeighborhood(neighborhoodGUID)
-    C_NeighborhoodInitiative.RequestNeighborhoodInitiativeInfo()
+    if neighborhoodGUID then
+        C_NeighborhoodInitiative.SetViewingNeighborhood(neighborhoodGUID)
+        C_NeighborhoodInitiative.RequestNeighborhoodInitiativeInfo()
+    end
 end
 function ehed:UpdateHouseFinderInitiatives()
     local info = C_NeighborhoodInitiative.GetNeighborhoodInitiativeInfo()
@@ -498,7 +500,7 @@ function ehed:UpdateHouseFinderInitiatives()
     end
     if #self.houseFinderQueue > 0 then
         self:RequestNeighborhoodInitiativeInfo(self.houseFinderQueue[1].neighborhoodInfo.neighborhoodGUID)
-    elseif #self.houseFinderQueue <= 0 and self.hasLastGoodView then
+    elseif #self.houseFinderQueue <= 0 and self.lastGoodView then
         C_NeighborhoodInitiative.SetViewingNeighborhood(self.lastGoodView)
     end
 end
